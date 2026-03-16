@@ -42,8 +42,14 @@ public class MovieController {
 		return ResponseEntity.ok(movieService.getMovieById(id));
 	}
 	
+	@GetMapping("/genre/{id}")
+	public ResponseEntity<List<MoviesDto>> getAllMoviesByGenre(@PathVariable Integer id)
+	{
+		return new ResponseEntity<List<MoviesDto>>(movieService.getAllMovieByGenre(id),HttpStatus.OK);
+	}
+	
 	@GetMapping
-	public ResponseEntity<List<MoviesDto>> getAllUser()
+	public ResponseEntity<List<MoviesDto>> getAllMovies()
 	{
 		return new ResponseEntity<List<MoviesDto>>(movieService.getAllMovie(),HttpStatus.OK);
 	}

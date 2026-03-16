@@ -39,6 +39,11 @@ public class ScreensController {
         return ResponseEntity.ok(screensService.getAllScreens());
     }
 
+    @GetMapping("/{theatreId}/screens")
+    public List<ScreensDto> getScreensByTheatre(@PathVariable Integer theatreId) {
+        return screensService.getAllScreensByTheatre(theatreId);
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<ScreensDto> updateScreen(
             @RequestBody ScreensDto screensDto,

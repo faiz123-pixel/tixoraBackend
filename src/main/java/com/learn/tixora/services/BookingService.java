@@ -14,4 +14,8 @@ public interface BookingService {
     List<BookingsDto> getAllBookings();
 
     void deleteBooking(Integer id);
+    
+    List<BookingsDto> getBookingsByUser(Integer userId);
+    
+    BookingsDto createBooking(Integer userId, Integer showId, List<Integer> seatIds);
 }

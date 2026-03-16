@@ -14,6 +14,7 @@ import com.learn.tixora.services.SeatsService;
 
 @RestController
 @RequestMapping("/seats")
+@CrossOrigin
 public class SeatsController {
 
     @Autowired
@@ -57,4 +58,16 @@ public class SeatsController {
 
         return ResponseEntity.ok(response);
     }
+    
+    @GetMapping("/shows/{showId}")
+    public List<SeatsDto> getSeatsByShow(@PathVariable Integer showId) {
+
+        return seatsService.getSeatsByShow(showId);
+    }
+    
+    @PostMapping("/names")
+    public List<String> getSeatNames(@RequestBody List<Integer> seatIds) {
+        return seatsService.getSeatNames(seatIds);
+    }
+    
 }

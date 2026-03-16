@@ -10,14 +10,21 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.learn.tixora.dtos.BookingSeatsDto;
+import com.learn.tixora.entities.BookingSeats;
+import com.learn.tixora.entities.Seats;
+import com.learn.tixora.repositories.BookingSeatsRepository;
 import com.learn.tixora.services.BookingSeatsService;
 
 @RestController
-@RequestMapping("/bookingseats")
+@RequestMapping("/bookingSeats")
+@CrossOrigin
 public class BookingSeatsController {
 
     @Autowired
     private BookingSeatsService bookingSeatsService;
+    
+    @Autowired
+    private BookingSeatsRepository bookingSeatsRepository;
 
     @PostMapping
     public ResponseEntity<BookingSeatsDto> addBookingSeat(@RequestBody BookingSeatsDto bookingSeatsDto) {
@@ -56,5 +63,15 @@ public class BookingSeatsController {
         response.put("status", "success");
 
         return ResponseEntity.ok(response);
+    }
+    
+    @GetMapping("/shows/{showId}")
+    public List<Integer> getBookedSeats(@PathVariable Integer showId) {
+        return bookingSeatsService.getBookedSeatIds(showId);
+    }
+    
+    @PostMapping("/getSeatNames")
+    public List<BookingSeats> getSeatNames(@RequestBody List<Integer> seatIds){
+        return bookingSeatsRepository.findAllById(seatIds);
     }
 }

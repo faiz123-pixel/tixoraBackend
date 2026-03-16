@@ -14,6 +14,8 @@ public interface MovieService {
 	
 	List<MoviesDto> getAllMovie();
 	
+	List<MoviesDto> getAllMovieByGenre(Integer id);
+	
 	void deleteMovie(Integer id);
 
 }

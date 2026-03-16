@@ -8,7 +8,9 @@ import org.springframework.stereotype.Service;
 
 import com.learn.tixora.dtos.BookingSeatsDto;
 import com.learn.tixora.entities.BookingSeats;
+import com.learn.tixora.entities.Shows;
 import com.learn.tixora.repositories.BookingSeatsRepository;
+import com.learn.tixora.repositories.ShowsRepository;
 import com.learn.tixora.services.BookingSeatsService;
 
 @Service
@@ -19,6 +21,9 @@ public class BookingSeatsServiceImpl implements BookingSeatsService {
 
     @Autowired
     private ModelMapper modelMapper;
+    
+    @Autowired
+    private ShowsRepository showsRepository;
 
     @Override
     public BookingSeatsDto addBookingSeat(BookingSeatsDto bookingSeatsDto) {
@@ -69,4 +74,15 @@ public class BookingSeatsServiceImpl implements BookingSeatsService {
 
         bookingSeatsRepository.delete(seat);
     }
+
+	@Override
+	public List<Integer> getBookedSeatIds(Integer showId) {
+		Shows shows = showsRepository.findById(showId).orElseThrow(()->new RuntimeException("Show not found"));
+		
+		List<BookingSeats> bookingSeats = bookingSeatsRepository.findByShow(shows);
+
+	    return bookingSeats.stream()
+	            .map(bs -> bs.getSeat().getId())
+	            .toList();
+	}
 }

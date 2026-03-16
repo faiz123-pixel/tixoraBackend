@@ -7,9 +7,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.learn.tixora.dtos.ShowsDto;
+import com.learn.tixora.dtos.TheatresDto;
 import com.learn.tixora.entities.Movies;
 import com.learn.tixora.entities.Screens;
 import com.learn.tixora.entities.Shows;
+import com.learn.tixora.entities.Theatres;
 import com.learn.tixora.repositories.MoviesRepository;
 import com.learn.tixora.repositories.ScreensRepository;
 import com.learn.tixora.repositories.ShowsRepository;
@@ -113,4 +115,23 @@ public class ShowsServiceImpl implements ShowsService {
 
         showsRepository.delete(show);
     }
+
+	@Override
+	public List<ShowsDto> getShowsByMovieId(Integer movieId) {
+		Movies movie = moviesRepository.findById(movieId)
+                .orElseThrow(() -> new RuntimeException("Movie not found"));
+		List<Shows> shows = showsRepository.findByMovie(movie);
+		return shows.stream().map(show -> {
+            ShowsDto dto = modelMapper.map(show, ShowsDto.class);
+            dto.setMovieId(show.getMovie().getId());
+            dto.setScreenId(show.getScreen().getId());
+            return dto;
+        }).toList();
+	}
+
+	@Override
+	public List<TheatresDto> getTheatresByMovieId(Integer movieId) {
+		 List<Theatres> theatresByMovieId = showsRepository.findTheatresByMovieId(movieId);
+		 return theatresByMovieId.stream().map(t->modelMapper.map(t, TheatresDto.class)).toList();
+	}
 }

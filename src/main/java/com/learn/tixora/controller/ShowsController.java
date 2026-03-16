@@ -10,10 +10,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.learn.tixora.dtos.ShowsDto;
+import com.learn.tixora.dtos.TheatresDto;
 import com.learn.tixora.services.ShowsService;
 
 @RestController
 @RequestMapping("/shows")
+@CrossOrigin
 public class ShowsController {
 
     @Autowired
@@ -59,5 +61,15 @@ public class ShowsController {
 		return ResponseEntity.ok(updateShow);
 		
 	}
+    
+    @GetMapping("/{movieId}/shows")
+    public ResponseEntity<List<ShowsDto>> getShowsByMovie(@PathVariable Integer movieId) {
+        return ResponseEntity.ok(showsService.getShowsByMovieId(movieId));
+    }
+    
+    @GetMapping("/{movieId}/theatres")
+    public ResponseEntity<List<TheatresDto>> getTheatresByMovie(@PathVariable Integer movieId) {
+        return ResponseEntity.ok(showsService.getTheatresByMovieId(movieId));
+    }
     
 }

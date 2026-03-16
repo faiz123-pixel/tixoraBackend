@@ -12,6 +12,10 @@ public interface SeatsService {
     SeatsDto getSeatById(Integer id);
 
     List<SeatsDto> getAllSeats();
+    
+    List<SeatsDto> getSeatsByShow(Integer showId);
+    
+    List<String> getSeatNames(List<Integer> seatIds);
 
     void deleteSeat(Integer id);
 }

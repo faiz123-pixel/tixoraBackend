@@ -3,6 +3,8 @@ package com.learn.tixora.entities;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.hibernate.annotations.CurrentTimestamp;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.learn.tixora.enums.BookingStatus;
 
@@ -37,6 +39,7 @@ public class Bookings {
 	private BookingStatus status;
 
 	@Column(nullable = false)
+	@CurrentTimestamp
 	private LocalDateTime dateTime;
 	
 	@ManyToOne

@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -41,6 +42,6 @@ public class Screens {
 	private List<Shows> shows;
 	
 	@JsonIgnore
-	@OneToMany(mappedBy = "screen")
+	@OneToMany(mappedBy = "screen", cascade = CascadeType.ALL)
 	private List<Seats> seats;
 }

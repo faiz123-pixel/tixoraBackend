@@ -27,7 +27,7 @@ public class BookingSeats {
 	@ManyToOne
 	private Shows show;
 	
-	@OneToOne
+	@ManyToOne
 	private Seats seat;
 	
 	@Column(nullable = false)

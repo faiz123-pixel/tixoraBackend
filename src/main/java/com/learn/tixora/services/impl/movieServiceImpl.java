@@ -66,4 +66,13 @@ public class movieServiceImpl implements MovieService{
 		moviesRepository.delete(movies);
 	}
 
+	@Override
+	public List<MoviesDto> getAllMovieByGenre(Integer id) {
+		Movies movies = moviesRepository.findById(id).orElseThrow(()->new RuntimeException("Id not found"));
+		
+		List<Movies> byGenre = moviesRepository.findByGenre(movies.getGenre());
+		
+		return byGenre.stream().map(m->modelMapper.map(m, MoviesDto.class)).toList();
+	}
+
 }

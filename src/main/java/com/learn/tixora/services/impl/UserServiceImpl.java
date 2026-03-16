@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.learn.tixora.dtos.UserDto;
@@ -17,6 +18,8 @@ import com.learn.tixora.services.UserService;
 @Service
 public class UserServiceImpl implements UserService{
 
+    private final PasswordEncoder passwordEncoder;
+
     private final RoleRepository roleRepository;
 	
 	@Autowired
@@ -25,13 +28,15 @@ public class UserServiceImpl implements UserService{
 	@Autowired
 	private ModelMapper modelMapper;
 
-    UserServiceImpl(RoleRepository roleRepository) {
+    UserServiceImpl(RoleRepository roleRepository, PasswordEncoder passwordEncoder) {
         this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     public UserDto addUser(UserDto userDto) {
 
+    	userDto.setPassword(passwordEncoder.encode(userDto.getPassword()));
         User user = modelMapper.map(userDto, User.class);
 
         Role role = roleRepository
@@ -48,6 +53,8 @@ public class UserServiceImpl implements UserService{
 	
 	@Override
 	public UserDto addAdmin(UserDto userDto) {
+		
+		userDto.setPassword(passwordEncoder.encode(userDto.getPassword()));
 		
 		User user = modelMapper.map(userDto, User.class);
 			

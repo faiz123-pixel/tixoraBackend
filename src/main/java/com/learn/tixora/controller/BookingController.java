@@ -14,6 +14,7 @@ import com.learn.tixora.services.BookingService;
 
 @RestController
 @RequestMapping("/bookings")
+@CrossOrigin
 public class BookingController {
 
     @Autowired
@@ -24,6 +25,15 @@ public class BookingController {
 
         BookingsDto savedBooking = bookingService.addBooking(bookingsDto);
         return new ResponseEntity<>(savedBooking, HttpStatus.CREATED);
+    }
+    
+    @PostMapping("/createBooking")
+    public BookingsDto createBooking(
+            @RequestParam Integer userId,
+            @RequestParam Integer showId,
+            @RequestBody List<Integer> seatIds) {
+
+        return bookingService.createBooking(userId, showId, seatIds);
     }
 
     @GetMapping("/{id}")
@@ -56,5 +66,12 @@ public class BookingController {
         response.put("status", "success");
 
         return ResponseEntity.ok(response);
+    }
+    
+    @GetMapping("/user/{userId}")
+    public List<BookingsDto> getUserBookings(@PathVariable Integer userId) {
+
+        return bookingService.getBookingsByUser(userId);
+
     }
 }

@@ -14,6 +14,7 @@ import com.learn.tixora.services.PaymentsService;
 
 @RestController
 @RequestMapping("/payments")
+@CrossOrigin
 public class PaymentsController {
 
     @Autowired

@@ -12,6 +12,8 @@ public interface BookingSeatsService {
     BookingSeatsDto getBookingSeatById(Integer id);
 
     List<BookingSeatsDto> getAllBookingSeats();
+    
+    public List<Integer> getBookedSeatIds(Integer showId);
 
     void deleteBookingSeat(Integer id);
 }
